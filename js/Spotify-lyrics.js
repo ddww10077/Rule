@@ -142,7 +142,7 @@
   function http(address, vendor) {
     return new Promise((resolve, reject) => {
       if (now() >= deadline || (cache().cooldowns?.[vendor] || 0) > now()) return reject(new Error("lookup deferred"));
-      const headers = { "User-Agent": "UKIX-Spotify-Lyrics/1.0 (https://github.com/Reukix/ukix)", Accept: "application/json,text/html" };
+      const headers = { "User-Agent": "UKIX-Spotify-Lyrics/1.0 (https://github.com/ddww10077/Rule)", Accept: "application/json,text/html" };
       if (vendor === "netease") headers.Referer = "https://music.163.com/";
       // Construct fresh headers: never forward Spotify tokens, cookies or device IDs.
       $httpClient.get({ url: address, headers, timeout: Math.max(1, Math.min(4, Math.floor((deadline - now()) / 1000))), "auto-cookie": false }, (error, response, body) => {

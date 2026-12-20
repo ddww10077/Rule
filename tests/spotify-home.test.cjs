@@ -113,5 +113,5 @@ test("Module routes the captured Casita endpoint to the new home script", () => 
     assert.equal(pattern.test(url), false);
   }
   assert.match(line, /binary-body-mode=1/);
-  assert.match(line, /script-path=https:\/\/raw\.githubusercontent\.com\/Reukix\/ukix\/refs\/heads\/main\/js\/Spotify-home\.js\?v=[a-f0-9]{12}/);
+  assert.match(line, /script-path=https:\/\/raw\.githubusercontent\.com\/ddww10077\/Rule\/refs\/heads\/main\/js\/Spotify-home\.js\?v=[a-f0-9]{12}/);
 });

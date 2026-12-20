@@ -36,9 +36,9 @@ DOMAIN,ut.taobao.com,REJECT,extended-matching,pre-matching
 (?i)^https:\/\/guide-acs\.m\.taobao\.com(?::443)?\/gw\/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get)(?:\/|\?|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Script]
-移除淘宝开屏广告 = type=http-response, pattern=(?i)^https:\/\/guide-acs\.m\.taobao\.com(?::443)?\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)(?:\/|\?|$), script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/taobao.js?v=a8f972ae2cdd, requires-body=true,max-size=2097152,timeout=5
+移除淘宝开屏广告 = type=http-response, pattern=(?i)^https:\/\/guide-acs\.m\.taobao\.com(?::443)?\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)(?:\/|\?|$), script-path=https://raw.githubusercontent.com/ddww10077/Rule/refs/heads/main/js/adblock/taobao.js?v=a8f972ae2cdd, requires-body=true,max-size=2097152,timeout=5
 
-移除淘宝开屏广告 2 = type=http-response, pattern=(?i)^https:\/\/poplayer\.template\.alibaba\.com(?::443)?\/[\w-]+\.json(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/js/adblock/taobao.js?v=a8f972ae2cdd, requires-body=true,max-size=2097152,timeout=5
+移除淘宝开屏广告 2 = type=http-response, pattern=(?i)^https:\/\/poplayer\.template\.alibaba\.com(?::443)?\/[\w-]+\.json(?:\?[^#]*)?$, script-path=https://raw.githubusercontent.com/ddww10077/Rule/refs/heads/main/js/adblock/taobao.js?v=a8f972ae2cdd, requires-body=true,max-size=2097152,timeout=5
 
 [MITM]
 hostname = %APPEND% acs.m.taobao.com, gw.alicdn.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com

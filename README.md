@@ -1,6 +1,8 @@
-# Reukix
+# Rule
 
-这是 [Reukix](https://github.com/Reukix) 自用的网络规则、代理配置和服务器脚本仓库。
+这是 [ddww10077](https://github.com/ddww10077) 自用的网络规则、代理配置和服务器脚本仓库，源自 [Reukix/ukix](https://github.com/Reukix/ukix)（MIT License），现由本仓库独立维护，不再跟随原仓库同步。
+
+规则列表由 `.github/workflows/Workspace_specific_rules.yml` 每天北京时间 03:00 自动从上游数据源拉取并重新生成（也可在 Actions 页面手动触发），再提交回 `Rule/`。当前上游为 `MetaCubeX/meta-rules-dat` 与 `Loyalsoldier/surge-rules`，对应工作流顶部的 `METACUBEX`、`LOYALSOLDIER` 两个常量，按需替换即可对接你自己的上游。
 
 仓库内容以 Surge、规则列表、脚本模块和自用部署脚本为主。配置会按个人使用习惯调整，不保证适合所有环境，使用前建议先看一遍规则和脚本内容。
 
@@ -8,6 +10,7 @@
 
 ```text
 .
+├── .github/workflows/  # GitHub Actions：定时拉取上游规则并更新 Rule/
 ├── Rule/          # 分流规则、域名/IP/服务列表
 ├── Script/        # Surge 模块
 ├── js/            # 脚本文件
@@ -35,7 +38,7 @@ HTTPDNS 模块仅拦截列明的解析服务及已列明 IP 的解析路径，�
 ## IP 质量检测
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/ip.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/ddww10077/Rule/refs/heads/main/ip.sh)
 ```
 
 在 SSH 终端运行时，脚本会先清屏显示检测进度，完成后再清屏打印报告并返回命令行。可以向上滚动查看完整结果。Debian 和 Ubuntu 缺少依赖时会自动在临时目录准备工具，退出后清理。使用 `-j` 可直接输出 JSON。
@@ -45,7 +48,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/
 `snell.sh` 是 Snell v5/v6 交互式部署脚本，支持自动检测系统架构、安装依赖、下载服务端、生成配置、创建 systemd 服务，并带有基础管理和多用户管理菜单。
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/snell.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/ddww10077/Rule/refs/heads/main/snell.sh)
 ```
 
 
@@ -54,7 +57,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/
 `ss2022.sh` 是基于 `shadowsocks-rust` 的 Shadowsocks 2022 交互式管理脚本，支持安装、重装、更新、修改配置、查看连接信息、查看日志和卸载。
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/ss2022.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/ddww10077/Rule/refs/heads/main/ss2022.sh)
 ```
 
 说明：
@@ -75,13 +78,14 @@ bash <(curl -fsSL https://raw.githubusercontent.com/Reukix/ukix/refs/heads/main/
 
 感谢以下项目的作者和贡献者提供的规则、插件、数据与工具：
 
+- [Reukix/ukix](https://github.com/Reukix/ukix)：本仓库的来源项目。
 - [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)：主要服务分流规则来源（基于 v2fly/domain-list-community 等上游数据）。
 - [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules)：直连域名、代理域名、CN 与 Telegram IP 网段规则。
 - [Cloudflare IP Ranges](https://www.cloudflare.com/ips/)：Cloudflare 公共 CDN IPv4/IPv6 网段。
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)：早期分流规则来源与参考。
 - [TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)：广告过滤规则。
 - [Blankwonder/surge-list](https://github.com/Blankwonder/surge-list)：Apple 分流规则。
-- [Surge / Snell](https://kb.nssurge.com/surge-knowledge-base/release-notes/snell)：Snell 服务端与官方使用文档。
+- [Surge / Snell](https://kb.nssurge.com/surge-knowledge-base/release-notes/snell)：Snell 服务端和官方使用文档。
 - [shadowsocks/shadowsocks-rust](https://github.com/shadowsocks/shadowsocks-rust)：Shadowsocks 2022 服务端。
 
 也感谢上述项目的上游数据提供者和社区贡献者。

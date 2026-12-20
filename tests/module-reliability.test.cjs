@@ -336,7 +336,7 @@ test("JD script alone replaces its former duplicate jq monitor changes", () => {
 test("published script URLs match local contents and no module references a missing local script", () => {
   for (const file of fs.readdirSync(path.join(root, "Script"))) {
     const text = read("Script/" + file);
-    for (const match of text.matchAll(/script-path=https:\/\/raw\.githubusercontent\.com\/Reukix\/ukix\/refs\/heads\/main\/([^?,\s]+)(?:\?v=([a-f0-9]{12}))?/g)) {
+    for (const match of text.matchAll(/script-path=https:\/\/raw\.githubusercontent\.com\/ddww10077\/Rule\/refs\/heads\/main\/([^?,\s]+)(?:\?v=([a-f0-9]{12}))?/g)) {
       assert.ok(fs.existsSync(path.join(root, match[1])), match[1]);
       if (match[2]) assert.equal(match[2], createHash("sha256").update(fs.readFileSync(path.join(root, match[1]))).digest("hex").slice(0, 12));
     }
