@@ -1,0 +1,24 @@
+name: Trigger Update Rules
+
+# 该工作流只负责调用原有的 Update Rules 工作流，避免依赖原工作流可能失效的 schedule。
+on:
+  schedule:
+    - cron: '0 19 * * *'  # UTC+8 (北京时间凌晨3点)
+  push:
+    paths:
+      - '.github/workflows/Trigger_Update_Rules.yml'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch Update Rules
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run Workspace_specific_rules.yml --ref main
