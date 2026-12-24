@@ -1,9 +1,7 @@
-# Github Rules - Fetched on 2026-12-24 07:41:38 GMT+8
+# Github Rules - Fetched on 2026-12-25 07:18:42 GMT+8
 
-DOMAIN,copilot-proxy.githubusercontent.com
 DOMAIN,copilot-telemetry-service.githubusercontent.com
 DOMAIN,copilot-telemetry.githubusercontent.com
-DOMAIN,copilot-workspace.githubnext.com
 DOMAIN,copilotprodattachments.blob.core.windows.net
 DOMAIN,github-api.arkoselabs.com
 DOMAIN,github-cloud.s3.amazonaws.com
